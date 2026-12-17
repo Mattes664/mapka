@@ -1,0 +1,18 @@
+{
+  "id": "./",
+  "name": "Stopa – GPS tracker",
+  "short_name": "Stopa",
+  "description": "GPS záznam trasy s Apple Mapami, offline a exportom do GPX.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101820",
+  "theme_color": "#101820",
+  "lang": "sk",
+  "icons": [
+    { "src": "./icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

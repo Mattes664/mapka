@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="sk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#101820">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Stopa">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="apple-touch-icon" href="./icons/icon-180.png">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
+  <link rel="stylesheet" href="./style.css">
+  <title>Stopa – GPS tracker</title>
+  <script src="./vendor/leaflet/leaflet.js"></script>
+</head>
+<body data-state="idle">
+  <div id="map"></div>
+
+  <header id="stats">
+    <div class="cell"><b id="dist">0.00</b><span>km</span></div>
+    <div class="cell"><b id="time">00:00:00</b><span>čistý čas</span></div>
+    <button class="cell" id="speedCell" type="button" aria-label="Prepnúť rýchlosť a tempo">
+      <b id="spd">–</b><span id="spdLabel">km/h · ø <i id="avg">–</i></span>
+    </button>
+    <div class="cell"><b id="asc">+0</b><span>m stúpanie</span></div>
+    <div id="status">Pripravené</div>
+  </header>
+
+  <footer id="panel">
+    <div class="row tools">
+      <div class="seg" id="mapTypes">
+        <button type="button" data-type="Standard" class="on">Štandard</button>
+        <button type="button" data-type="Satellite">Satelit</button>
+        <button type="button" data-type="Hybrid">Hybrid</button>
+      </div>
+      <button type="button" id="btnCenter" class="tool" aria-label="Vycentrovať na polohu">Poloha</button>
+      <button type="button" id="btnCompass" class="tool" aria-pressed="false">Kompas</button>
+    </div>
+    <div class="row tools">
+      <button type="button" id="btnHistory" class="tool wide">História</button>
+      <button type="button" id="btnExport" class="tool wide">Exportovať GPX</button>
+    </div>
+    <div class="row main">
+      <button type="button" id="btnStart" class="big go">ŠTART</button>
+      <button type="button" id="btnPause" class="big">Pauza</button>
+      <button type="button" id="btnPin" class="big">Uložiť bod</button>
+      <button type="button" id="btnStop" class="big stop">STOP</button>
+    </div>
+  </footer>
+
+  <div id="toast" role="status"></div>
+
+  <dialog id="pinDialog">
+    <form method="dialog">
+      <h2>Uložiť bod</h2>
+      <input id="pinName" type="text" maxlength="40" placeholder="Názov bodu" autocomplete="off">
+      <div class="chips">
+        <button type="button" data-chip="Auto">Auto</button>
+        <button type="button" data-chip="Prameň">Prameň</button>
+        <button type="button" data-chip="Hríby">Hríby</button>
+      </div>
+      <div class="actions">
+        <button value="cancel">Zrušiť</button>
+        <button value="ok" class="go">Uložiť</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="resumeDialog">
+    <h2>Nedokončená trasa</h2>
+    <p id="resumeText"></p>
+    <div class="actions">
+      <button type="button" id="resumeNo">Ukončiť a uložiť</button>
+      <button type="button" id="resumeYes" class="go">Pokračovať</button>
+    </div>
+  </dialog>
+
+  <dialog id="historyDialog">
+    <h2>Uložené trasy</h2>
+    <div id="historyList"></div>
+    <div class="actions"><button type="button" id="historyClose">Zavrieť</button></div>
+  </dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
