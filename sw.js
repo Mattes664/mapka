@@ -1,4 +1,4 @@
-const CACHE = 'stopa-osm-v1';
+const CACHE = 'stopa-osm-v2';
 const ASSETS = [
   './',
   './index.html',
